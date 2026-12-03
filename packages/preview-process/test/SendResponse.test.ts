@@ -87,6 +87,7 @@ test.skip('sendResponse - handles response without body', async () => {
 
 test('sendResponse - handles ENOENT error', async () => {
   const mockResponse = createMockResponse()
+  const end = jest.spyOn(mockResponse, 'end')
   const error = Object.assign(new Error('ENOENT'), { code: 'ENOENT' })
   const mockStream = createMockReadableStream('')
   const result = new Response(mockStream)
@@ -94,7 +95,7 @@ test('sendResponse - handles ENOENT error', async () => {
   mockStream.destroy(error)
   await promise
   expect(mockResponse.statusCode).toBe(HttpStatusCode.NotFound)
-  expect(mockResponse.getContent()).toBe('Not Found')
+  expect(end).toHaveBeenCalledWith('Not Found')
 })
 
 test('sendResponse - handles stream premature close', async () => {
@@ -111,6 +112,7 @@ test('sendResponse - handles stream premature close', async () => {
 
 test('sendResponse - handles other errors', async () => {
   const mockResponse = createMockResponse()
+  const end = jest.spyOn(mockResponse, 'end')
   const error = new Error('Unknown error')
   const mockStream = createMockReadableStream('')
   const spy = jest.spyOn(console, 'error').mockImplementation(() => {})
@@ -120,7 +122,7 @@ test('sendResponse - handles other errors', async () => {
   mockStream.destroy(error)
   await promise
   expect(mockResponse.statusCode).toBe(HttpStatusCode.ServerError)
-  expect(mockResponse.getContent()).toBe('Internal Server Error')
+  expect(end).toHaveBeenCalledWith('Internal Server Error')
   expect(spy).toHaveBeenCalledWith('[preview-process] Error: Unknown error')
 })
 
