@@ -18,7 +18,7 @@ export const handleIndexHtml = async (request: RequestOptions, options: HandlerO
 
     const contentType = GetContentType.getContentType('/test/index.html')
     const csp = GetContentSecurityPolicyDocument.getContentSecurityPolicyDocument(options.contentSecurityPolicy)
-    const headers = {
+    const headers: Record<string, string> = {
       [HttpHeader.ContentSecurityPolicy]: csp,
       [HttpHeader.ContentType]: contentType,
       [HttpHeader.CrossOriginEmbedderPolicy]: CrossOriginEmbedderPolicy.value,
@@ -30,7 +30,6 @@ export const handleIndexHtml = async (request: RequestOptions, options: HandlerO
       if (MatchesEtag.matchesEtag(request, etag)) {
         return new NotModifiedResponse(etag, headers)
       }
-      // @ts-ignore
       headers[HttpHeader.Etag] = etag
     }
 

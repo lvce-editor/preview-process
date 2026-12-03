@@ -5,7 +5,9 @@ const commandMap = {
   'WebViewProtocol.getResponse': WebViewProtocol.getResponse,
 }
 
-export const handleElectronMessagePort = async (messagePort: any): Promise<void> => {
+export const handleElectronMessagePort = async (
+  messagePort: Parameters<typeof ElectronMessagePortRpcClient.create>[0]['messagePort'],
+): Promise<void> => {
   await ElectronMessagePortRpcClient.create({
     commandMap,
     messagePort,

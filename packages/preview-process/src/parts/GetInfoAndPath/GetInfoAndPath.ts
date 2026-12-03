@@ -16,13 +16,7 @@ const emptyInfo: Info = {
 
 export const getInfoAndPath = (requestUrl: string): InfoAndPath | undefined => {
   const { pathname } = new URL(requestUrl, 'http://localhost')
-  if (pathname.startsWith('/remote')) {
-    return {
-      info: emptyInfo,
-      pathName: pathname,
-    }
-  }
-  if (pathname.endsWith('/preview-injected.js')) {
+  if (pathname.startsWith('/remote') || pathname.endsWith('/preview-injected.js')) {
     return {
       info: emptyInfo,
       pathName: pathname,

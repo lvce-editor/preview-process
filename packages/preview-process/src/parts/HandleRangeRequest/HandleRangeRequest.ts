@@ -6,7 +6,7 @@ import { RangeResponse } from '../Responses/RangeResponse.ts'
 
 export const handleRangeRequest = async (filePath: string, range: string): Promise<Response> => {
   const stats = await stat(filePath)
-  const [x, y] = range.replace('bytes=', '').split('-')
+  const [x, y] = range.replace('bytes=', '').split('-', 2)
   const start = Number.parseInt(x, 10)
 
   if (Number.isNaN(start)) {

@@ -38,7 +38,7 @@ test('handleIndexHtml - returns 304 with all security headers when etag matches'
 
   const request2 = {
     headers: {
-      'if-none-match': etag,
+      'if-none-match': etag ?? undefined,
     },
     method: 'GET',
     path: '/index.html',

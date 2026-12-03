@@ -39,10 +39,10 @@ const GetPathEtag = await import('../src/parts/GetPathEtag/GetPathEtag.ts')
 const Fs = await import('node:fs')
 
 class FileNotFoundError extends Error {
+  readonly code = 'ENOENT'
+
   constructor() {
     super('ENOENT: no such file')
-    // @ts-ignore
-    this.code = 'ENOENT'
   }
 }
 
@@ -181,7 +181,7 @@ test('should return 200 with etag when no if-none-match header', async () => {
 })
 
 test('should return 404 when getPathEtag returns null', async () => {
-  // @ts-ignore
+  // @ts-expect-error The handler must tolerate a missing ETag from older callers.
   jest.spyOn(GetPathEtag, 'getPathEtag').mockResolvedValue(null)
 
   const requestOptions = {
@@ -235,7 +235,7 @@ test('streaming response', async () => {
     },
   })
   jest.spyOn(GetPathEtag, 'getPathEtag').mockResolvedValue(etag)
-  jest.spyOn(Fs, 'createReadStream').mockReturnValue(mockStream as any)
+  jest.spyOn(Fs, 'createReadStream').mockReturnValue(mockStream as unknown as ReturnType<typeof Fs.createReadStream>)
 
   const streamingOptions = { ...handlerOptions, stream: true }
   const requestOptions = {

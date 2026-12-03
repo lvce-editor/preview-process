@@ -1,4 +1,4 @@
-export const getPathName = (request: any): string => {
+export const getPathName = (request: Readonly<{ headers: Readonly<{ host?: string }>; url?: string }>): string => {
   const { pathname } = new URL(request.url || '', `https://${request.headers.host}`)
   return pathname
 }

@@ -1,7 +1,7 @@
-export interface ElectronResponse {
-  readonly body: any
+export interface ElectronResponse<TBody = Buffer> {
+  readonly body: TBody
   readonly init: {
     readonly status: number
-    readonly headers: any
+    readonly headers: Readonly<Record<string, string>>
   }
 }
