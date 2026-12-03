@@ -1,31 +1,26 @@
-import type { EventEmitter } from 'node:events'
 import type { FirstEvent } from '../FirstEvent/FirstEvent.ts'
+import type { WebViewServer } from '../WebViewServerTypes/WebViewServerTypes.ts'
 
-const addListener = (emitter: EventEmitter, type: string, callback: any): void => {
-  emitter.on(type, callback)
-}
-
-const removeListener = (emitter: EventEmitter, type: string, callback: any): void => {
-  emitter.off(type, callback)
-}
-
-export const getFirstEvent = (eventEmitter: EventEmitter, eventMap: any): Promise<FirstEvent> => {
+export const getFirstEvent = (
+  eventEmitter: Pick<WebViewServer, 'off' | 'on'>,
+  eventMap: Readonly<Record<string, number>>,
+): Promise<FirstEvent> => {
   const { promise, resolve } = Promise.withResolvers<FirstEvent>()
-  const listenerMap = Object.create(null)
-  const cleanup = (value: any): void => {
+  const listenerMap: Record<string, (event: unknown) => void> = Object.create(null)
+  const cleanup = (value: FirstEvent): void => {
     for (const event of Object.keys(eventMap)) {
-      removeListener(eventEmitter, event, listenerMap[event])
+      eventEmitter.off(event, listenerMap[event])
     }
     resolve(value)
   }
   for (const [event, type] of Object.entries(eventMap)) {
-    const listener = (event: any): void => {
+    const listener = (event: unknown): void => {
       cleanup({
         event,
         type,
       })
     }
-    addListener(eventEmitter, event, listener)
+    eventEmitter.on(event, listener)
     listenerMap[event] = listener
   }
   return promise

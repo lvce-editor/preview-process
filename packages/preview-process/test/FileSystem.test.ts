@@ -27,9 +27,7 @@ test('readFile - error', async () => {
 })
 
 test('readFile - ENOENT error', async () => {
-  const error = new Error('ENOENT: no such file')
-  // @ts-ignore
-  error.code = 'ENOENT'
+  const error = Object.assign(new Error('ENOENT: no such file'), { code: 'ENOENT' })
   jest.spyOn(FsPromises, 'readFile').mockRejectedValue(error)
 
   await expect(FileSystem.readFile('/test/file.txt')).rejects.toThrow(error)

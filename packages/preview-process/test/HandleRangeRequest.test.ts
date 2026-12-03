@@ -1,5 +1,5 @@
 import { beforeEach, expect, jest, test } from '@jest/globals'
-import { Writable } from 'node:stream'
+import { Readable } from 'node:stream'
 import * as HttpStatusCode from '../src/parts/HttpStatusCode/HttpStatusCode.js'
 
 beforeEach(() => {
@@ -26,13 +26,9 @@ test('handleRangeRequest - should handle valid range request', async () => {
   const mockStat = {
     size: 1000,
   }
-  jest.spyOn(FsPromises, 'stat').mockResolvedValue(mockStat as any)
-  const mockStream = new Writable({
-    write(chunk, encoding, callback): void {
-      callback()
-    },
-  })
-  jest.spyOn(Fs, 'createReadStream').mockReturnValue(mockStream as any)
+  jest.spyOn(FsPromises, 'stat').mockResolvedValue(mockStat as Awaited<ReturnType<typeof FsPromises.stat>>)
+  const mockStream = Readable.from([])
+  jest.spyOn(Fs, 'createReadStream').mockReturnValue(mockStream as unknown as ReturnType<typeof Fs.createReadStream>)
 
   const range = 'bytes=0-100'
   const response = await HandleRangeRequest.handleRangeRequest('/test/video.mp4', range)
@@ -47,13 +43,9 @@ test('handleRangeRequest - should handle range request with end beyond file size
   const mockStat = {
     size: 500,
   }
-  jest.spyOn(FsPromises, 'stat').mockResolvedValue(mockStat as any)
-  const mockStream = new Writable({
-    write(chunk, encoding, callback): void {
-      callback()
-    },
-  })
-  jest.spyOn(Fs, 'createReadStream').mockReturnValue(mockStream as any)
+  jest.spyOn(FsPromises, 'stat').mockResolvedValue(mockStat as Awaited<ReturnType<typeof FsPromises.stat>>)
+  const mockStream = Readable.from([])
+  jest.spyOn(Fs, 'createReadStream').mockReturnValue(mockStream as unknown as ReturnType<typeof Fs.createReadStream>)
 
   const range = 'bytes=0-1000'
   const response = await HandleRangeRequest.handleRangeRequest('/test/video.mp4', range)
@@ -67,7 +59,7 @@ test('handleRangeRequest - should handle range request with start beyond file si
   const mockStat = {
     size: 100,
   }
-  jest.spyOn(FsPromises, 'stat').mockResolvedValue(mockStat as any)
+  jest.spyOn(FsPromises, 'stat').mockResolvedValue(mockStat as Awaited<ReturnType<typeof FsPromises.stat>>)
 
   const range = 'bytes=200-300'
   const response = await HandleRangeRequest.handleRangeRequest('/test/video.mp4', range)
@@ -80,13 +72,9 @@ test('handleRangeRequest - should handle open-ended range request', async () => 
   const mockStat = {
     size: 1000,
   }
-  jest.spyOn(FsPromises, 'stat').mockResolvedValue(mockStat as any)
-  const mockStream = new Writable({
-    write(chunk, encoding, callback): void {
-      callback()
-    },
-  })
-  jest.spyOn(Fs, 'createReadStream').mockReturnValue(mockStream as any)
+  jest.spyOn(FsPromises, 'stat').mockResolvedValue(mockStat as Awaited<ReturnType<typeof FsPromises.stat>>)
+  const mockStream = Readable.from([])
+  jest.spyOn(Fs, 'createReadStream').mockReturnValue(mockStream as unknown as ReturnType<typeof Fs.createReadStream>)
 
   const range = 'bytes=0-'
   const response = await HandleRangeRequest.handleRangeRequest('/test/video.mp4', range)

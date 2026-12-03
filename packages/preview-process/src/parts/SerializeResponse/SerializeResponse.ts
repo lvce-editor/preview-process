@@ -1,6 +1,7 @@
+import type { ElectronResponse } from '../ElectronResponse/ElectronResponse.ts'
 import * as SerializeHeaders from '../SerializeHeaders/SerializeHeaders.ts'
 
-export const serializeResponse = async (response: Response): Promise<any> => {
+export const serializeResponse = async (response: Response): Promise<ElectronResponse> => {
   const body = await response.arrayBuffer()
   return {
     body: Buffer.from(body),

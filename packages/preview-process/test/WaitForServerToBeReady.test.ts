@@ -4,10 +4,10 @@ import type { WebViewServer } from '../src/parts/WebViewServerTypes/WebViewServe
 import * as WaitForServerToBeReady from '../src/parts/WaitForServerToBeReady/WaitForServerToBeReady.ts'
 
 class MockServer extends EventEmitter implements WebViewServer {
-  handler = undefined
+  handler: WebViewServer['handler'] = undefined
   listening = false
 
-  setHandler(handler: any): void {
+  setHandler(handler: NonNullable<WebViewServer['handler']>): void {
     this.handler = handler
   }
 

@@ -80,9 +80,7 @@ test('get - javascript file', async () => {
 test.skip('get - file not found', async () => {
   const method = HttpMethod.Get
   const url = 'lvce-webview://test/not-found.txt'
-  const error = new Error('ENOENT: no such file')
-  // @ts-ignore
-  error.code = 'ENOENT'
+  const error = Object.assign(new Error('ENOENT: no such file'), { code: 'ENOENT' })
   jest.spyOn(FileSystem, 'readFile').mockRejectedValue(error)
   const response = await WebViewProtocol.getResponse(method, url)
   expect(response.init).toEqual({
@@ -231,9 +229,7 @@ test('get - unknown file type', async () => {
 test.skip('get - permission error', async () => {
   const method = HttpMethod.Get
   const url = 'lvce-webview://test/protected/file.txt'
-  const error = new Error('EACCES: permission denied')
-  // @ts-ignore
-  error.code = 'EACCES'
+  const error = Object.assign(new Error('EACCES: permission denied'), { code: 'EACCES' })
   jest.spyOn(FileSystem, 'readFile').mockRejectedValue(error)
   expect(await WebViewProtocol.getResponse(method, url)).toEqual({
     body: '403 - Forbidden',

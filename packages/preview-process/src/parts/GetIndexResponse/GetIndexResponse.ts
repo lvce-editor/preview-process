@@ -1,3 +1,4 @@
+import type { ElectronResponse } from '../ElectronResponse/ElectronResponse.ts'
 import type { Info } from '../Info.ts'
 import * as CrossOriginEmbedderPolicy from '../CrossOriginEmbedderPolicy/CrossOriginEmbedderPolicy.ts'
 import * as CrossOriginOpenerPolicy from '../CrossOriginOpenerPolicy/CrossOriginOpenerPolicy.ts'
@@ -6,7 +7,7 @@ import * as GetHeaders from '../GetHeaders/GetHeaders.ts'
 import * as HttpHeader from '../HttpHeader/HttpHeader.ts'
 import * as HttpStatusCode from '../HttpStatusCode/HttpStatusCode.ts'
 
-export const getIndexResponse = async (info: Info): Promise<any> => {
+export const getIndexResponse = async (info: Info): Promise<ElectronResponse<string>> => {
   const headers = GetHeaders.getHeaders('/test/index.html')
   return {
     body: info.iframeContent,

@@ -2,11 +2,12 @@ import type { IncomingMessage, ServerResponse } from 'node:http'
 import { fileURLToPath } from 'node:url'
 import type { HandlerOptions } from '../HandlerOptions/HandlerOptions.ts'
 import type { RequestOptions } from '../RequestOptions/RequestOptions.ts'
+import type { Handler } from '../WebViewServerTypes/WebViewServerTypes.ts'
 import * as GetPathName from '../GetPathName/GetPathName.ts'
 import * as GetResponse from '../GetResponse/GetResponse.ts'
 import * as SendResponse from '../SendResponse/SendResponse.ts'
 
-export const createHandler = (webViewRoot: string, contentSecurityPolicy: string, iframeContent: string): any => {
+export const createHandler = (webViewRoot: string, contentSecurityPolicy: string, iframeContent: string): Handler => {
   if (webViewRoot && webViewRoot.startsWith('file://')) {
     webViewRoot = fileURLToPath(webViewRoot)
   }

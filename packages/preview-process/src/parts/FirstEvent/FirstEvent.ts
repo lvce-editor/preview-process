@@ -1,4 +1,4 @@
 export interface FirstEvent {
-  readonly event: any
+  readonly event: unknown
   readonly type: number
 }

@@ -22,10 +22,10 @@ export const createWebViewServer = (id: number, useNewHandler?: boolean): void =
       listen(port, callback): void {
         server.listen(port, callback)
       },
-      off(event: string, listener: any): void {
+      off(event, listener): void {
         server.off(event, listener)
       },
-      on(event: string, listener: any): void {
+      on(event, listener): void {
         server.on(event, listener)
       },
       setHandler(handleRequest): void {

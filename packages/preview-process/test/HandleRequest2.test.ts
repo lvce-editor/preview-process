@@ -24,7 +24,7 @@ const HandlePreviewInjected = await import('../src/parts/HandlePreviewInjected/H
 class MockSocket extends Writable {
   chunks: Buffer[] = []
 
-  _write(chunk: any, encoding: BufferEncoding, callback: (error?: Error | null) => void): void {
+  _write(chunk: Buffer, encoding: BufferEncoding, callback: (error?: Error | null) => void): void {
     this.chunks.push(Buffer.from(chunk))
     callback()
   }
@@ -34,7 +34,7 @@ class MockSocket extends Writable {
   }
 }
 
-const createRequest = (url: string): any => {
+const createRequest = (url: string): { readonly request: IncomingMessage; readonly socket: MockSocket } => {
   const socket = new MockSocket()
   const request = new IncomingMessage(socket as unknown as Socket)
   request.url = url

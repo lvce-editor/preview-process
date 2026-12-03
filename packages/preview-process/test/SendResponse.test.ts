@@ -33,21 +33,17 @@ class MockServerResponse extends Writable {
     callback()
   }
 
-  // @ts-ignore
-  end(chunk?: Buffer): void {
-    if (chunk) {
-      this._write(Buffer.from(chunk), '', () => {})
-    }
-    super.end()
-  }
-
   getContent(): string {
     return Buffer.concat(this.chunks).toString()
   }
 }
 
-const createMockResponse = (): ServerResponse => {
-  return new MockServerResponse() as unknown as ServerResponse
+const createMockResponse = (): MockServerResponse => {
+  return new MockServerResponse()
+}
+
+const sendResponse = (response: MockServerResponse, result: Response): Promise<void> => {
+  return SendResponse.sendResponse(response as unknown as ServerResponse, result)
 }
 
 const createMockReadableStream = (content: string): Readable =>
@@ -68,10 +64,10 @@ test('sendResponse - handles successful response with body', async () => {
     status: HttpStatusCode.Ok,
   })
 
-  await SendResponse.sendResponse(mockResponse, result)
+  await sendResponse(mockResponse, result)
   expect(mockResponse.statusCode).toBe(HttpStatusCode.Ok)
   expect(mockResponse.getHeader('Content-Type')).toBe('text/plain')
-  expect((mockResponse as any).getContent()).toBe('test content')
+  expect(mockResponse.getContent()).toBe('test content')
 })
 
 // eslint-disable-next-line jest/no-disabled-tests
@@ -83,35 +79,31 @@ test.skip('sendResponse - handles response without body', async () => {
     },
     status: HttpStatusCode.NotModified,
   })
-  await SendResponse.sendResponse(mockResponse, result)
+  await sendResponse(mockResponse, result)
   expect(mockResponse.statusCode).toBe(HttpStatusCode.NotModified)
   expect(mockResponse.getHeader('ETag')).toBe('"123"')
-  expect((mockResponse as any).getContent()).toBe('')
+  expect(mockResponse.getContent()).toBe('')
 })
 
 test('sendResponse - handles ENOENT error', async () => {
   const mockResponse = createMockResponse()
-  const error = new Error('ENOENT')
-  // @ts-ignore
-  error.code = 'ENOENT'
+  const error = Object.assign(new Error('ENOENT'), { code: 'ENOENT' })
   const mockStream = createMockReadableStream('')
   const result = new Response(mockStream)
-  const promise = SendResponse.sendResponse(mockResponse, result)
+  const promise = sendResponse(mockResponse, result)
   mockStream.destroy(error)
   await promise
   expect(mockResponse.statusCode).toBe(HttpStatusCode.NotFound)
-  expect((mockResponse as any).getContent()).toBe('Not Found')
+  expect(mockResponse.getContent()).toBe('Not Found')
 })
 
 test('sendResponse - handles stream premature close', async () => {
   const mockResponse = createMockResponse()
-  const error = new Error('premature close')
-  // @ts-ignore
-  error.code = 'ERR_STREAM_PREMATURE_CLOSE'
+  const error = Object.assign(new Error('premature close'), { code: 'ERR_STREAM_PREMATURE_CLOSE' })
   const mockStream = createMockReadableStream('')
 
   const result = new Response(mockStream)
-  const promise = SendResponse.sendResponse(mockResponse, result)
+  const promise = sendResponse(mockResponse, result)
   mockStream.destroy(error)
   await promise
   expect(mockResponse.statusCode).toBe(HttpStatusCode.Ok)
@@ -124,23 +116,22 @@ test('sendResponse - handles other errors', async () => {
   const spy = jest.spyOn(console, 'error').mockImplementation(() => {})
 
   const result = new Response(mockStream)
-  const promise = SendResponse.sendResponse(mockResponse, result)
+  const promise = sendResponse(mockResponse, result)
   mockStream.destroy(error)
   await promise
   expect(mockResponse.statusCode).toBe(HttpStatusCode.ServerError)
-  expect((mockResponse as any).getContent()).toBe('Internal Server Error')
+  expect(mockResponse.getContent()).toBe('Internal Server Error')
   expect(spy).toHaveBeenCalledWith('[preview-process] Error: Unknown error')
 })
 
 test('sendResponse - does not modify headers if already sent', async () => {
   const mockResponse = createMockResponse()
-  // @ts-ignore
   mockResponse.headersSent = true
   const error = new Error('Unknown error')
   const mockStream = createMockReadableStream('')
 
   const result = new Response(mockStream)
-  const promise = SendResponse.sendResponse(mockResponse, result)
+  const promise = sendResponse(mockResponse, result)
   mockStream.destroy(error)
   await promise
   expect(mockResponse.statusCode).toBe(200)
