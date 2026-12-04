@@ -47,7 +47,7 @@
     }
   },
   "dependencies": {
-    "@lvce-editor/rpc": "^4.0.0",
+    "@lvce-editor/rpc": "^6.0.0",
     "@lvce-editor/verror": "^1.6.0"
   },
   "devDependencies": {
