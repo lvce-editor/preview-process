@@ -1,10 +1,7 @@
 import type { FirstEvent } from '../FirstEvent/FirstEvent.ts'
 import type { WebViewServer } from '../WebViewServerTypes/WebViewServerTypes.ts'
 
-export const getFirstEvent = (
-  eventEmitter: Pick<WebViewServer, 'off' | 'on'>,
-  eventMap: Readonly<Record<string, number>>,
-): Promise<FirstEvent> => {
+export const getFirstEvent = (eventEmitter: Pick<WebViewServer, 'off' | 'on'>, eventMap: Readonly<Record<string, number>>): Promise<FirstEvent> => {
   const { promise, resolve } = Promise.withResolvers<FirstEvent>()
   const listenerMap: Record<string, (event: unknown) => void> = Object.create(null)
   const cleanup = (value: FirstEvent): void => {
