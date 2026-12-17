@@ -98,10 +98,7 @@ await cp(join(root, 'LICENSE'), join(dist, 'LICENSE'))
 
 const indexJsPath = join(root, '.tmp', 'dist', 'dist', 'index.js')
 const oldContent = await readFile(indexJsPath, 'utf8')
-let newContent = oldContent.replace(
-  `const root = path.join(__dirname, '..', '..', '..', '..', '..');`,
-  `const root = path.join(__dirname, '..');`,
-)
+let newContent = oldContent.replace(`const root = path.join(__dirname, '..', '..', '..', '..', '..');`, `const root = path.join(__dirname, '..');`)
 newContent = newContent.replace(
   `const injectedCodePath = join(root, 'node_modules', '@lvce-editor', 'preview-injected-code', 'dist', 'previewInjectedCodeMain.js')`,
   `const injectedCodePath = join(root, 'files', 'previewInjectedCode.js')`,

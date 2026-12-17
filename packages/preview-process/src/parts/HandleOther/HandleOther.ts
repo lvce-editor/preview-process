@@ -18,11 +18,12 @@ import { ServerErrorResponse } from '../Responses/ServerErrorResponse.ts'
 export const handleOther = async (requestOptions: RequestOptions, handlerOptions: HandlerOptions): Promise<Response> => {
   try {
     const filePath = ResolveFilePath.resolveFilePath(requestOptions.path, handlerOptions.webViewRoot)
-    if (requestOptions.headers && requestOptions.headers.range) {
+    if (requestOptions.headers.range) {
       return await HandleRangeRequest.handleRangeRequest(filePath, requestOptions.headers.range)
     }
 
     const etag = handlerOptions.etag ? await GetPathEtag.getPathEtag(filePath) : undefined
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition -- defensive guard for a missing ETag, covered by the "getPathEtag returns null" test
     if (etag === null) {
       return new NotFoundResponse()
     }

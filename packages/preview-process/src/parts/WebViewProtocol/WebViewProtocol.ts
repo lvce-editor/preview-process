@@ -6,18 +6,14 @@ import * as GetPathName from '../GetPathName/GetPathName.ts'
 import * as GetResponse from '../GetResponse/GetResponse.ts'
 import * as SerializeResponse from '../SerializeResponse/SerializeResponse.ts'
 
-export const getResponse = async (
-  method: string,
-  url: string,
-  headers?: RequestOptions['headers'],
-): Promise<ElectronResponse> => {
+export const getResponse = async (method: string, url: string, headers: RequestOptions['headers'] = {}): Promise<ElectronResponse> => {
   const info = GetInfo.getInfo(url)
   let pathName = GetPathName.getPathName2(url)
   if (pathName === '/') {
     pathName += 'index.html'
   }
   const requestOptions = {
-    headers: headers || {},
+    headers: headers,
     method,
     path: pathName,
   }
