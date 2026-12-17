@@ -1,6 +1,6 @@
 import type { WebViewServer } from '../WebViewServerTypes/WebViewServerTypes.ts'
 
-const servers: Record<number, WebViewServer> = Object.create(null)
+const servers: Record<number, WebViewServer | undefined> = Object.create(null)
 
 export const set = (id: number, server: WebViewServer): void => {
   servers[id] = server
