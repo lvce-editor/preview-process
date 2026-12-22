@@ -13,7 +13,7 @@ test('getIndexResponse', async () => {
 
   const response = await GetIndexResponse.getIndexResponse(info)
 
-  expect(response).toEqual({
+  expect(response).toStrictEqual({
     body: '<h1>Hello World</h1>',
     init: {
       headers: {

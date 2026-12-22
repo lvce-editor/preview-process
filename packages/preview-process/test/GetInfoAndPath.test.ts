@@ -14,7 +14,7 @@ test.each([
     webViewRoot: '/test/root',
   }
   SetInfo2.setInfo2(info)
-  expect(GetInfoAndPath.getInfoAndPath(url)).toEqual({ info, pathName })
+  expect(GetInfoAndPath.getInfoAndPath(url)).toStrictEqual({ info, pathName })
 })
 
 test('getInfoAndPath - unknown webview', () => {

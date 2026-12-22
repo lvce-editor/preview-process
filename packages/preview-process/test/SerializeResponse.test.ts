@@ -10,7 +10,7 @@ test('serializeResponse - with text content', async () => {
     status: 200,
   })
   const serialized = await SerializeResponse.serializeResponse(response)
-  expect(serialized).toEqual({
+  expect(serialized).toStrictEqual({
     body: Buffer.from('test content'),
     init: {
       headers: {
@@ -31,7 +31,7 @@ test('serializeResponse - with binary content', async () => {
     status: 200,
   })
   const serialized = await SerializeResponse.serializeResponse(response)
-  expect(serialized).toEqual({
+  expect(serialized).toStrictEqual({
     body: Buffer.from([1, 2, 3, 4]),
     init: {
       headers: {
@@ -50,7 +50,7 @@ test('serializeResponse - with no content', async () => {
     status: 304,
   })
   const serialized = await SerializeResponse.serializeResponse(response)
-  expect(serialized).toEqual({
+  expect(serialized).toStrictEqual({
     body: Buffer.from([]),
     init: {
       headers: {
@@ -69,7 +69,7 @@ test('serializeResponse - with error status', async () => {
     status: 404,
   })
   const serialized = await SerializeResponse.serializeResponse(response)
-  expect(serialized).toEqual({
+  expect(serialized).toStrictEqual({
     body: Buffer.from('Not Found'),
     init: {
       headers: {

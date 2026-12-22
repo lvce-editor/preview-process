@@ -30,7 +30,7 @@
     "singleQuote": true
   },
   "devDependencies": {
-    "@lvce-editor/eslint-config": "^19.4.0",
+    "@lvce-editor/eslint-config": "^20.0.1",
     "eslint": "10.9.1",
     "prettier": "^3.5.3",
     "typescript": "^6.0.0"

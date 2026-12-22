@@ -34,7 +34,7 @@ test('method not allowed - post', async () => {
   const method = HttpMethod.Post
   const url = 'lvce-webview://test/media'
   const response = await WebViewProtocol.getResponse(method, url)
-  expect(response.init).toEqual({
+  expect(response.init).toStrictEqual({
     headers: {
       'Content-Type': 'text/plain;charset=UTF-8',
       'Cross-Origin-Resource-Policy': 'same-origin',
@@ -49,7 +49,7 @@ test('get - css file', async () => {
   const url = 'lvce-webview://test/media/index.css'
   jest.spyOn(FileSystem, 'readFile').mockResolvedValue(Buffer.from('a'))
   const response = await WebViewProtocol.getResponse(method, url)
-  expect(response.init).toEqual({
+  expect(response.init).toStrictEqual({
     headers: {
       'Content-Type': 'text/css',
       'Cross-Origin-Resource-Policy': 'same-origin',
@@ -65,7 +65,7 @@ test('get - javascript file', async () => {
   const url = 'lvce-webview://test/media/script.js'
   jest.spyOn(FileSystem, 'readFile').mockResolvedValue(Buffer.from('console.log("test")'))
   const response = await WebViewProtocol.getResponse(method, url)
-  expect(response.init).toEqual({
+  expect(response.init).toStrictEqual({
     headers: {
       'Content-Type': 'text/javascript',
       'Cross-Origin-Resource-Policy': 'same-origin',
@@ -83,7 +83,7 @@ test.skip('get - file not found', async () => {
   const error = Object.assign(new Error('ENOENT: no such file'), { code: 'ENOENT' })
   jest.spyOn(FileSystem, 'readFile').mockRejectedValue(error)
   const response = await WebViewProtocol.getResponse(method, url)
-  expect(response.init).toEqual({
+  expect(response.init).toStrictEqual({
     headers: {
       'Content-Type': 'text/html',
       'Cross-Origin-Embedder-Policy': 'require-corp',
@@ -98,7 +98,7 @@ test('get - preview injected', async () => {
   const method = HttpMethod.Get
   const url = 'lvce-webview://test/preview-injected.js'
   const response = await WebViewProtocol.getResponse(method, url)
-  expect(response.init).toEqual({
+  expect(response.init).toStrictEqual({
     headers: {
       'Content-Type': 'text/javascript',
       'Cross-Origin-Resource-Policy': 'same-origin',
@@ -113,7 +113,7 @@ test('get - index.html', async () => {
   const method = HttpMethod.Get
   const url = 'lvce-webview://test/index.html'
   const response = await WebViewProtocol.getResponse(method, url)
-  expect(response.init).toEqual({
+  expect(response.init).toStrictEqual({
     headers: {
       'Content-Security-Policy': '',
       'Content-Type': 'text/html',
@@ -141,7 +141,7 @@ test('get - invalid url format', async () => {
 test('method not allowed - put', async () => {
   const method = HttpMethod.Put
   const url = 'lvce-webview://test/media'
-  expect(await WebViewProtocol.getResponse(method, url)).toEqual({
+  expect(await WebViewProtocol.getResponse(method, url)).toStrictEqual({
     body: Buffer.from('405 - Method Not Allowed'),
     init: {
       headers: {
@@ -158,7 +158,7 @@ test('get - png image file', async () => {
   const url = 'lvce-webview://test/media/image.png'
   const imageBuffer = Buffer.from([137, 80, 78, 71]) // PNG magic numbers
   jest.spyOn(FileSystem, 'readFile').mockResolvedValue(imageBuffer)
-  expect(await WebViewProtocol.getResponse(method, url)).toEqual({
+  expect(await WebViewProtocol.getResponse(method, url)).toStrictEqual({
     body: imageBuffer,
     init: {
       headers: {
@@ -176,7 +176,7 @@ test('get - svg file', async () => {
   const url = 'lvce-webview://test/media/icon.svg'
   const svgContent = Buffer.from('<svg></svg>')
   jest.spyOn(FileSystem, 'readFile').mockResolvedValue(svgContent)
-  expect(await WebViewProtocol.getResponse(method, url)).toEqual({
+  expect(await WebViewProtocol.getResponse(method, url)).toStrictEqual({
     body: svgContent,
     init: {
       headers: {
@@ -194,7 +194,7 @@ test('get - json file', async () => {
   const url = 'lvce-webview://test/data/config.json'
   const jsonContent = Buffer.from('{"key": "value"}')
   jest.spyOn(FileSystem, 'readFile').mockResolvedValue(jsonContent)
-  expect(await WebViewProtocol.getResponse(method, url)).toEqual({
+  expect(await WebViewProtocol.getResponse(method, url)).toStrictEqual({
     body: jsonContent,
     init: {
       headers: {
@@ -212,7 +212,7 @@ test('get - unknown file type', async () => {
   const url = 'lvce-webview://test/data/unknown.xyz'
   const content = Buffer.from('content')
   jest.spyOn(FileSystem, 'readFile').mockResolvedValue(content)
-  expect(await WebViewProtocol.getResponse(method, url)).toEqual({
+  expect(await WebViewProtocol.getResponse(method, url)).toStrictEqual({
     body: content,
     init: {
       headers: {
@@ -231,7 +231,7 @@ test.skip('get - permission error', async () => {
   const url = 'lvce-webview://test/protected/file.txt'
   const error = Object.assign(new Error('EACCES: permission denied'), { code: 'EACCES' })
   jest.spyOn(FileSystem, 'readFile').mockRejectedValue(error)
-  expect(await WebViewProtocol.getResponse(method, url)).toEqual({
+  expect(await WebViewProtocol.getResponse(method, url)).toStrictEqual({
     body: '403 - Forbidden',
     init: {
       headers: {

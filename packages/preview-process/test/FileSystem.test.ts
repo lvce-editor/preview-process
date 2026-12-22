@@ -15,7 +15,7 @@ test('readFile - success', async () => {
   jest.spyOn(FsPromises, 'readFile').mockResolvedValue(mockContent)
 
   const result = await FileSystem.readFile('/test/file.txt')
-  expect(result).toEqual(mockContent)
+  expect(result).toStrictEqual(mockContent)
   expect(FsPromises.readFile).toHaveBeenCalledWith('/test/file.txt')
 })
 
