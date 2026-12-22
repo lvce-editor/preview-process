@@ -14,7 +14,7 @@ test('setInfo2 - stores info correctly', () => {
   SetInfo2.setInfo2(options)
 
   const info = GetInfo.getInfo('lvce-webview://test-view')
-  expect(info).toEqual({
+  expect(info).toStrictEqual({
     contentSecurityPolicy: options.contentSecurityPolicy,
     iframeContent: options.iframeContent,
     webViewId: options.webViewId,
@@ -33,7 +33,7 @@ test('setInfo2 - handles file:// URI correctly', () => {
   SetInfo2.setInfo2(options)
 
   const info = GetInfo.getInfo('lvce-webview://test-view')
-  expect(info).toEqual({
+  expect(info).toStrictEqual({
     contentSecurityPolicy: options.contentSecurityPolicy,
     iframeContent: options.iframeContent,
     webViewId: options.webViewId,

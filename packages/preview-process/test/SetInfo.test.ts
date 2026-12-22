@@ -12,7 +12,7 @@ test('setInfo - stores info correctly', () => {
   SetInfo.setInfo(id, webViewId, webViewRoot, contentSecurityPolicy, iframeContent)
 
   const info = GetInfo.getInfo('lvce-webview://test-view')
-  expect(info).toEqual({
+  expect(info).toStrictEqual({
     contentSecurityPolicy,
     iframeContent,
     webViewId,
@@ -35,7 +35,7 @@ test.skip('setInfo - overwrites existing info with same id', () => {
   expect(() => GetInfo.getInfo('lvce-webview://initial-view')).toThrow('webview info not found')
 
   const updatedInfo = GetInfo.getInfo('lvce-webview://updated-view')
-  expect(updatedInfo).toEqual({
+  expect(updatedInfo).toStrictEqual({
     contentSecurityPolicy,
     iframeContent,
     webViewId: updatedWebViewId,
